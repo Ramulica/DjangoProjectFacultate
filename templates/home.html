@@ -1,0 +1,66 @@
+<!-- templates/home.html -->
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home - Jungle Theme{% endblock %}
+{% block extra_styles %}
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+.main-wrapper {
+  height: calc(100vh - 56px); /* full height minus navbar */
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.center-panel {
+  background: rgba(40, 40, 40, 0.9);
+  border-radius: 0; /* flush with top/bottom edges */
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  width: 79vw;              /* 79% of screen width */
+  height: 100%;             /* full vertical height of container */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.row {
+  width: 80%;
+  max-width: 700px;
+}
+
+.btn-square {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #1e5b3a;
+  color: #fff;
+  border: none;
+  font-weight: bold;
+  transition: 0.3s;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+.btn-square:hover {
+  background: #27ae60;
+}
+{% endblock %}
+
+
+{% block content %}
+<div class="main-wrapper">
+  <div class="center-panel">
+    <div class="row g-3">
+      <div class="col-6"><button class="btn-square">Bar</button></div>
+      <div class="col-6"><button class="btn-square">Automations</button></div>
+      <div class="col-6"><button class="btn-square">Future 1</button></div>
+      <div class="col-6"><button class="btn-square">Future 2</button></div>
+      <div class="col-6"><button class="btn-square">Future 3</button></div>
+      <div class="col-6"><button class="btn-square">Future 4</button></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
