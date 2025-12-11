@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial;">
+
+    <h2>Bun venit, {{ first_name }} {{ last_name }}!</h2>
+
+    <p>Contul tău (username: <strong>{{ username }}</strong>) a fost creat cu succes.</p>
+
+    <p>Te rugăm să confirmi adresa de email accesând linkul de mai jos:</p>
+
+    <p>
+       <a href="http://127.0.0.1:8001/confirma_mail/{{ cod }}/"
+
+           style="padding: 10px 20px; background: #1e5b3a; color: white; text-decoration: none; border-radius: 4px;">
+            Confirmă E-mailul
+        </a>
+    </p>
+
+    <br>
+
+    <img src="https://i.imgur.com/J0Z5s6C.png" alt="Logo" width="180">
+
+</body>
+</html>

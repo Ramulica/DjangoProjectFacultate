@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Profil{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <div class="card bg-dark text-white p-4" style="max-width: 600px; margin: auto;">
+        <h2 class="text-center">User Profile</h2>
+
+        {% if user.is_authenticated %}
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item bg-dark text-white">Username: {{ user_data.username }}</li>
+                <li class="list-group-item bg-dark text-white">Email: {{ user_data.email }}</li>
+                <li class="list-group-item bg-dark text-white">Phone: {{ user_data.phone }}</li>
+                <li class="list-group-item bg-dark text-white">Birthday: {{ user_data.birthday }}</li>
+                <li class="list-group-item bg-dark text-white">DrinkerType: {{ user_data.drinker_type }}</li>
+                <li class="list-group-item bg-dark text-white">Gender: {{ user_data.gender }}</li>
+                <li class="list-group-item bg-dark text-white">Relation Ship: {{ user_data.relation }}</li>
+            </ul>
+
+            <a href="/logout/" class="btn btn-danger w-100 mt-3">Logout</a>
+
+        {% else %}
+            <h4 class="text-center">You are not loged in</h4>
+            <div class="d-flex gap-3 mt-3">
+                <a href="/login/" class="btn btn-success w-50">Login</a>
+                <a href="/register/" class="btn btn-warning w-50">Register</a>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

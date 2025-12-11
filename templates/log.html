@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Log accesări{% endblock %}
+
+{% block content %}
+<div class="main-wrapper">
+  <div class="center-panel" style="
+      max-width: 65vw;
+      background: rgba(80, 80, 80, 0.88);
+      margin: auto;
+      text-align: center;
+      padding: 2rem 3rem;
+      border-radius: 12px;
+  ">
+
+    <h1 style="margin-bottom: 1.5rem;">Log accesări</h1>
+
+    {% if error %}
+        <p style="color: #ff6b6b;">{{ error }}</p>
+    {% endif %}
+
+    {% if output %}
+        {% for msg in output %}
+            <p>{{ msg|safe }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% if detalii %}
+        <h2>Detalii accesări</h2>
+        <ul style="text-align: left;">
+        {% for d in detalii %}
+            <li>{{ d }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if tabel_data %}
+        <h2>Tabel accesări</h2>
+
+        <table border="1" cellpadding="5" style="
+            margin: 0 auto;
+            background: rgba(255,255,255,0.05);
+            border-collapse: collapse;
+        ">
+            <tr>
+                {% for col in coloane %}
+                    <th style="padding: 8px; border: 1px solid #ccc;">{{ col }}</th>
+                {% endfor %}
+            </tr>
+
+            {% for row in tabel_data %}
+                <tr>
+                    {% for val in row %}
+                        <td style="padding: 8px; border: 1px solid #555;">{{ val }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </table>
+
+    {% else %}
+        <h2>Lista accesări</h2>
+        <ul style="list-style: none; padding: 0;">
+        {% for a in accesari %}
+            <li style="margin: 8px 0;">
+                #{{ a.id }} — {{ a.url }} — {{ a.data }}
+            </li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    <hr style="margin: 1.5rem 0;">
+
+    {% if min_page %}
+        <p>Pagina cel mai puțin accesată:
+           <strong>{{ min_page }}</strong>
+        </p>
+        <p>Pagina cel mai mult accesată:
+           <strong>{{ max_page }}</strong>
+        </p>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

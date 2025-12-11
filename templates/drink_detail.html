@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ drink.name }}{% endblock %}
+
+{% block content %}
+
+<div class="main-wrapper">
+  <div class="center-panel text-white">
+
+    <h2>{{ drink.name }}</h2>
+
+    {% if drink.image %}
+      <img src="{{ drink.image.url }}" style="width:300px; border-radius:10px;">
+    {% endif %}
+
+    <h4 class="mt-3">Ingredients:</h4>
+    <ul>
+      {% for ing in ingredients %}
+        <li>{{ ing.ingredient.name }} — {{ ing.amount }} {{ ing.ingredient.unit }}</li>
+      {% endfor %}
+    </ul>
+
+    <a href="{% url 'menu' %}" class="btn btn-light mt-3">Back to menu</a>
+
+  </div>
+</div>
+
+{% endblock %}

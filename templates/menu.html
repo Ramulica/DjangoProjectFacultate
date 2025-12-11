@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Menu - Drinks{% endblock %}
+
+{% block extra_styles %}
+/* Do NOT re-override overflow on body/html anymore */
+
+/* PAGE LAYOUT */
+.main-wrapper {
+  height: calc(100vh - 56px);  /* full viewport minus navbar */
+  display: flex;
+  justify-content: center;
+  padding-top: 1rem;
+  overflow: hidden;            /* wrapper itself doesn't scroll */
+}
+
+/* CENTER PANEL = the scrollable area */
+.center-panel {
+  background: rgba(40, 40, 40, 0.9);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  width: 79vw;
+  padding: 2rem;
+  height: 100%;        /* 👈 gives it a real height */
+  overflow-y: auto;    /* 👈 internal scroll */
+}
+
+/* CARD: 3 COLUMN GRID */
+.menu-card {
+  display: grid;
+  grid-template-columns: 180px 1fr 1.5fr;
+  gap: 1.2rem;
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin-bottom: 1.2rem;
+  color: white;
+  transition: 0.3s;
+}
+.menu-card:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* IMAGE */
+.menu-card img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* TITLE */
+.menu-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+{% endblock %}
+
+
+
+{% block content %}
+<div class="main-wrapper">
+  <div class="center-panel">
+
+    <h2 class="text-center text-white mb-4">Menu - Drinks</h2>
+
+    {% for item in drink_data %}
+      <a href="{% url 'drink_detail' item.drink.id %}" style="text-decoration:none; color:white;">
+
+        <div class="menu-card">
+
+          <!-- COLUMN 1 = IMAGE -->
+          <div>
+            {% if item.drink.image %}
+              <img src="{{ item.drink.image.url }}" alt="{{ item.drink.name }}">
+            {% else %}
+              <img src="{% static 'img/no_image.png' %}" alt="No image">
+            {% endif %}
+          </div>
+
+          <!-- COLUMN 2 = TITLE + GLOBAL VALUES -->
+          <div>
+            <div class="menu-title">{{ item.drink.name }}</div>
+
+            <p><strong>Alcohol:</strong> {{ item.alcohol_percentage }}%</p>
+            <p><strong>Total Volume:</strong> {{ item.total_ml }} ml</p>
+          </div>
+
+          <!-- COLUMN 3 = INGREDIENT LIST -->
+          <div>
+            <p><strong>Ingredients:</strong></p>
+            <ul>
+              {% for ing in item.ingredients %}
+                <li>{{ ing.ingredient.name }} — {{ ing.amount }} {{ ing.ingredient.unit }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+
+        </div>
+
+      </a>
+    {% endfor %}
+
+    <!-- PAGINATION -->
+    <div class="text-center mt-4">
+      {% if page_obj.has_previous %}
+        <a class="btn btn-light" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+      {% endif %}
+
+      <span class="btn btn-secondary disabled">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+      {% if page_obj.has_next %}
+        <a class="btn btn-light" href="?page={{ page_obj.next_page_number }}">Next</a>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}
